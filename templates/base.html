@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Personal Expense Tracker{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+{% if session.get('user_id') %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">PET</span> Personal Expense Tracker</a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav>
+      <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}">▦ <span>Dashboard</span></a>
+      <a class="{{ 'active' if request.endpoint in ['transactions','add_transaction','edit_transaction'] else '' }}" href="{{ url_for('transactions') }}">⇄ <span>Transactions</span></a>
+      <a class="{{ 'active' if request.endpoint == 'budget' else '' }}" href="{{ url_for('budget') }}">◷ <span>Budget planner</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="user-chip"><div class="avatar">{{ session.get('username','U')[0]|upper }}</div><div><b>{{ session.get('username') }}</b><small>Personal account</small></div></div>
+      <a class="logout" href="{{ url_for('logout') }}">↗ Sign out</a>
+    </div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div><span class="eyebrow">PERSONAL FINANCE</span><h1>{% block page_heading %}Overview{% endblock %}</h1></div><a class="button primary" href="{{ url_for('add_transaction') }}">＋ Add transaction</a></header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+    <footer>Personal Expense Tracker · Personal finance, made clearer.</footer>
+  </main>
+</div>
+{% else %}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}{% for category, message in messages %}<div class="flash {{ category }} auth-flash">{{ message }}</div>{% endfor %}{% endif %}
+  {% endwith %}
+  {% block auth_content %}{% endblock %}
+{% endif %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

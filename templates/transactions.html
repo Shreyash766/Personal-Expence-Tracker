@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Transactions · Personal Expense Tracker{% endblock %}
+{% block page_heading %}Transactions{% endblock %}
+{% block content %}
+<div class="welcome-row"><p class="muted">Manage your income and expenses in one place.</p><div class="action-row"><a class="button light" href="{{ url_for('export_csv') }}">↓ Export CSV</a><a class="button primary" href="{{ url_for('add_transaction') }}">＋ Add transaction</a></div></div>
+<section class="panel">
+  <div class="filter-row"><div class="filter-tabs"><a class="{{ 'selected' if kind == 'all' else '' }}" href="{{ url_for('transactions') }}">All</a><a class="{{ 'selected' if kind == 'expense' else '' }}" href="{{ url_for('transactions',kind='expense') }}">Expenses</a><a class="{{ 'selected' if kind == 'income' else '' }}" href="{{ url_for('transactions',kind='income') }}">Income</a></div><span class="muted small">{{ transactions|length }} records</span></div>
+  {% if transactions %}<div class="table-wrap"><table><thead><tr><th>DETAILS</th><th>TYPE</th><th>CATEGORY</th><th>DATE</th><th class="right">AMOUNT</th><th></th></tr></thead><tbody>{% for t in transactions %}<tr><td><b>{{ t.note or t.category }}</b></td><td><span class="type-pill {{ t.kind }}">{{ t.kind|title }}</span></td><td>{{ t.category }}</td><td>{{ t.txn_date }}</td><td class="right amount {{ 'positive' if t.kind == 'income' else 'negative' }}">{{ '+' if t.kind == 'income' else '−' }}{{ t.amount|inr }}</td><td><div class="row-actions"><a href="{{ url_for('edit_transaction',transaction_id=t.id) }}">Edit</a><form method="post" action="{{ url_for('delete_transaction',transaction_id=t.id) }}" onsubmit="return confirm('Delete this transaction?')"><button class="link-danger" type="submit">Delete</button></form></div></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state">No matching transactions. Add one to get started.</div>{% endif %}
+</section>
+{% endblock %}

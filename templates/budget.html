@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Budget planner · Personal Expense Tracker{% endblock %}
+{% block page_heading %}Budget planner{% endblock %}
+{% block content %}
+<div class="welcome-row"><p class="muted">Set a monthly spending limit and track your progress.</p><form class="month-filter" method="get"><input type="month" name="month" value="{{ month }}"><button class="button light">View</button></form></div>
+<div class="budget-layout"><form class="panel form-card" method="post"><h3>Set your monthly budget</h3><input type="hidden" name="month" value="{{ month }}"><label>Month<input type="month" value="{{ month }}" disabled></label><label>Budget amount (₹)<input type="number" name="amount" min="0.01" step="0.01" required value="{{ amount if amount else '' }}" placeholder="e.g. 15000"></label><button class="button primary" type="submit">Save budget</button></form>
+<div class="panel budget-summary"><span class="eyebrow">BUDGET STATUS · {{ month }}</span><h2>{{ spent|inr }}</h2><p class="muted">Total expenses this month</p>{% if amount %}<div class="budget-numbers"><b>Budget: {{ amount|inr }}</b><span>{{ "%.1f"|format(spent/amount*100) }}% used</span></div><div class="progress large"><span style="width:{{ [spent/amount*100,100]|min }}%"></span></div><p class="{{ 'negative' if spent > amount else 'positive' }}">{{ (amount-spent)|abs|inr }} {{ 'over budget' if spent > amount else 'remaining' }}</p>{% else %}<div class="empty-state compact">No budget has been set for this month.</div>{% endif %}</div></div>
+{% endblock %}
