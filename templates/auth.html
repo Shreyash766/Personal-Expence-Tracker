@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Create account' if mode == 'register' else 'Sign in' }} · Personal Expense Tracker{% endblock %}
+{% block auth_content %}
+<div class="auth-page">
+  <div class="auth-decoration"><div class="auth-logo"><span class="brand-mark">PET</span> Personal Expense Tracker</div><div class="auth-message"><span class="eyebrow">YOUR MONEY, IN FOCUS</span><h1>Make every<br>rupee count.</h1><p>Understand your spending, plan your budget and build better money habits.</p><div class="mini-stats"><div><b>Track</b><small>Every transaction</small></div><div><b>Plan</b><small>Monthly budgets</small></div><div><b>Learn</b><small>Spending insights</small></div></div></div></div>
+  <div class="auth-form-wrap"><form class="auth-card" method="post"><span class="eyebrow">{{ 'GET STARTED' if mode == 'register' else 'WELCOME BACK' }}</span><h2>{{ 'Create your account' if mode == 'register' else 'Sign in to Personal Expense Tracker' }}</h2><p class="muted">Your personal finance workspace.</p>
+    <label>Username<input name="username" required minlength="3" maxlength="30" autocomplete="username" placeholder="Enter username"></label>
+    <label>Password<input type="password" name="password" required minlength="{{ 8 if mode == 'register' else 1 }}" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" placeholder="{{ 'At least 8 characters' if mode == 'register' else 'Enter password' }}"></label>
+    <button class="button primary full" type="submit">{{ 'Create account' if mode == 'register' else 'Sign in' }}</button>
+    <p class="auth-switch">{% if mode == 'register' %}Already registered? <a href="{{ url_for('login') }}">Sign in</a>{% else %}New to Personal Expense Tracker? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}</p>
+  </form></div>
+</div>
+{% endblock %}
