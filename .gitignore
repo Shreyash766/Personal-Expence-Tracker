@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.zip
+tests/test_results.json
+__pycache__/
