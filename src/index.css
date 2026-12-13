@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f6f4ee;
+  --color-ink: #1b2a41;
+  --color-income: #0f766e;
+  --color-expense: #b4442e;
+  --color-ochre: #d9a441;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+body {
+  @apply bg-paper text-ink antialiased;
+}
+
+/* Small entrance animations, disabled for users who prefer reduced motion */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.rise,
+.toast {
+  animation: rise 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .toast {
+    animation: none;
+  }
+}
